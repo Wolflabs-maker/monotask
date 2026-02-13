@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLF LABS | FOCUS AUDIT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050505;
+            --glass: rgba(20, 20, 20, 0.8);
+            --glass-border: rgba(46, 204, 113, 0.2); /* Green border */
+            --theme: #2ECC71; /* NEO GREEN */
+            --theme-glow: rgba(46, 204, 113, 0.4);
+            --white: #FFFFFF;
+            --gray: #888;
+            --danger: #FF1744;
+            --grid-color: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            /* Cyber Grid */
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, #001a0a 0%, #000 90%);
+            background-size: 50px 50px, 50px 50px, 100% 100%;
+            font-family: 'Inter', sans-serif;
+            color: var(--white);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* CONTAINER */
+        .quiz-container {
+            width: 900px;
+            height: 600px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 0 80px rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 30px 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand { font-family: 'Montserrat'; font-weight: 900; font-size: 20px; letter-spacing: 2px; }
+        .brand span { color: var(--theme); }
+        .progress-indicator { font-family: 'Space Mono'; font-size: 12px; color: var(--gray); }
+
+        /* CONTENT AREA */
+        .content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.3s ease;
+        }
+
+        /* INTRO SCREEN */
+        .intro-icon { font-size: 80px; color: var(--theme); margin-bottom: 30px; filter: drop-shadow(0 0 20px var(--theme-glow)); }
+        h1 { font-family: 'Montserrat'; font-weight: 900; font-size: 48px; margin-bottom: 20px; line-height: 1; text-transform: uppercase; }
+        p { font-size: 18px; color: #ccc; max-width: 600px; margin-bottom: 40px; line-height: 1.5; }
+
+        /* QUESTION STYLES */
+        .question-text { font-family: 'Montserrat'; font-weight: 800; font-size: 32px; margin-bottom: 40px; max-width: 800px; }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .option-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            border-color: var(--theme);
+            background: rgba(46, 204, 113, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .option-card h3 { font-family: 'Space Mono'; font-size: 12px; color: var(--theme); margin-bottom: 10px; text-transform: uppercase; }
+        .option-card p { font-size: 16px; color: #fff; margin: 0; font-weight: 400; }
+
+        /* RESULT SCREEN */
+        .result-badge {
+            display: inline-block; padding: 10px 30px; border: 2px solid var(--theme);
+            color: var(--theme); font-family: 'Montserrat'; font-weight: 900; text-transform: uppercase;
+            font-size: 24px; border-radius: 50px; margin-bottom: 30px; box-shadow: 0 0 30px var(--theme-glow);
+        }
+        
+        .discussion-box {
+            background: rgba(255,255,255,0.05); padding: 30px; border-radius: 12px;
+            border-left: 4px solid var(--white); text-align: left; max-width: 700px;
+            margin-top: 20px;
+        }
+        .discussion-label { display: block; font-family: 'Space Mono'; font-size: 10px; color: var(--theme); margin-bottom: 10px; letter-spacing: 2px; }
+        .discussion-text { font-family: 'Inter'; font-style: italic; font-size: 18px; color: #fff; }
+
+        /* BUTTONS */
+        .btn-wolf {
+            background: var(--theme); color: #000; font-family: 'Montserrat'; font-weight: 900;
+            text-transform: uppercase; padding: 15px 50px; border: none; border-radius: 6px;
+            cursor: pointer; font-size: 16px; letter-spacing: 2px; transition: 0.3s;
+        }
+        .btn-wolf:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,0.4); }
+
+        /* UTILS */
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <!-- HEADER -->
+        <header>
+            <div class="brand">WOLF<span>LABS</span></div>
+            <div class="progress-indicator" id="progress">SYSTEM READY</div>
+        </header>
+
+        <!-- SCREEN: START -->
+        <div id="screen-start" class="content fade-in">
+            <i class="fa-solid fa-crosshairs intro-icon"></i>
+            <h1>The Focus Audit</h1>
+            <p>Are you a master of "Deep Work" or a slave to "The Ping"?<br>Answer 5 scenarios to reveal your cognitive profile.</p>
+            <button class="btn-wolf" onclick="startQuiz()">START DIAGNOSTIC</button>
+        </div>
+
+        <!-- SCREEN: QUESTION (Dynamic) -->
+        <div id="screen-q" class="content hidden">
+            <div id="q-text" class="question-text">Question goes here...</div>
+            <div id="options-area" class="options-grid">
+                <!-- Buttons injected by JS -->
+            </div>
+        </div>
+
+        <!-- SCREEN: RESULT -->
+        <div id="screen-result" class="content hidden">
+            <div style="font-family: 'Space Mono'; color: #888; margin-bottom: 10px; font-size: 12px;">DIAGNOSIS COMPLETE</div>
+            <div id="r-badge" class="result-badge">LOADING...</div>
+            <h2 id="r-title" style="font-family: 'Montserrat'; font-size: 24px; margin-bottom: 10px;">Title</h2>
+            <p id="r-desc" style="font-size: 16px; color: #aaa; max-width: 600px;">Description.</p>
+            
+            <div class="discussion-box">
+                <span class="discussion-label">CLASS DISCUSSION PROMPT</span>
+                <span id="r-prompt" class="discussion-text">Prompt goes here...</span>
+            </div>
+
+            <button class="btn-wolf" style="margin-top: 30px; background: transparent; border: 1px solid var(--white); color: var(--white);" onclick="location.reload()">RESTART SYSTEM</button>
+        </div>
+
+    </div>
+
+    <script>
+        // QUIZ DATA
+        const questions = [
+            {
+                q: "1. The 'Second Screen' Syndrome",
+                text: "You are watching a movie or Netflix series. Where is your phone?",
+                options: [
+                    { label: "A", text: "In my hand. I scroll while watching.", score: 0 },
+                    { label: "B", text: "On the table, face up. I check if it buzzes.", score: 5 },
+                    { label: "C", text: "In another room. I am monotasking the movie.", score: 10 }
+                ]
+            },
+            {
+                q: "2. The Browser Chaos",
+                text: "Look at your browser right now (or imagine it). How many tabs are open?",
+                options: [
+                    { label: "A", text: "Over 20. I don't even know what they are.", score: 0 },
+                    { label: "B", text: "About 5-10. I keep them for later.", score: 5 },
+                    { label: "C", text: "Just 1 or 2. I close what I don't use.", score: 10 }
+                ]
+            },
+            {
+                q: "3. The Pavlovian Bell",
+                text: "You are working. You hear a 'Ping!' notification sound. What do you do?",
+                options: [
+                    { label: "A", text: "Check immediately. It might be urgent.", score: 0 },
+                    { label: "B", text: "Finish my current sentence, then check.", score: 5 },
+                    { label: "C", text: "My notifications are OFF. I check on my schedule.", score: 10 }
+                ]
+            },
+            {
+                q: "4. The Silent Commute",
+                text: "You are walking to the store or driving to work. What is your input?",
+                options: [
+                    { label: "A", text: "Social Media / Texting while moving.", score: 0 },
+                    { label: "B", text: "Podcast or Music. Always input.", score: 5 },
+                    { label: "C", text: "Silence. I observe the world.", score: 10 }
+                ]
+            },
+            {
+                q: "5. The boredom Test",
+                text: "You are waiting in line at the grocery store for 3 minutes. Do you take out your phone?",
+                options: [
+                    { label: "A", text: "Instantly. I can't just stand there.", score: 0 },
+                    { label: "B", text: "Maybe, if the line is really slow.", score: 5 },
+                    { label: "C", text: "No. I practice patience and people-watching.", score: 10 }
+                ]
+            }
+        ];
+
+        let currentQ = 0;
+        let totalScore = 0;
+
+        function startQuiz() {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-q').classList.remove('hidden');
+            document.getElementById('screen-q').classList.add('fade-in');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const data = questions[currentQ];
+            document.getElementById('progress').innerText = `ANALYSIS: ${currentQ + 1} / ${questions.length}`;
+            document.getElementById('q-text').innerHTML = `<span style="display:block; font-size:14px; color:var(--theme); margin-bottom:10px; font-family:'Space Mono'; text-transform:uppercase;">${data.q}</span>${data.text}`;
+            
+            const grid = document.getElementById('options-area');
+            grid.innerHTML = ''; // Clear previous
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'option-card';
+                btn.innerHTML = `<h3>OPTION ${opt.label}</h3><p>${opt.text}</p>`;
+                btn.onclick = () => nextQuestion(opt.score);
+                grid.appendChild(btn);
+            });
+        }
+
+        function nextQuestion(score) {
+            totalScore += score;
+            currentQ++;
+
+            if (currentQ < questions.length) {
+                // Small fade effect for transition
+                const screen = document.getElementById('screen-q');
+                screen.style.opacity = 0;
+                setTimeout(() => {
+                    renderQuestion();
+                    screen.style.opacity = 1;
+                }, 300);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('screen-q').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+            document.getElementById('screen-result').classList.add('fade-in');
+            document.getElementById('progress').innerText = "AUDIT COMPLETE";
+
+            const badge = document.getElementById('r-badge');
+            const title = document.getElementById('r-title');
+            const desc = document.getElementById('r-desc');
+            const prompt = document.getElementById('r-prompt');
+
+            // Logic for Results
+            if (totalScore >= 40) {
+                badge.innerText = "DEEP WORK MASTER";
+                badge.style.color = "#2ecc71"; badge.style.borderColor = "#2ecc71";
+                badge.style.boxShadow = "0 0 30px rgba(46, 204, 113, 0.4)";
+                title.innerText = "You are the 1%.";
+                desc.innerText = "You have retained the ability to focus in a distracted world. Your brain is calm, efficient, and dangerous.";
+                prompt.innerText = "Is it hard to maintain this discipline when everyone else is hyper-connected? Do friends think you are 'distant'?";
+            } else if (totalScore >= 20) {
+                badge.innerText = "AVERAGE HUMAN";
+                badge.style.color = "#f1c40f"; badge.style.borderColor = "#f1c40f";
+                badge.style.boxShadow = "0 0 30px rgba(241, 196, 15, 0.4)";
+                title.innerText = "You are fighting the battle.";
+                desc.innerText = "You try to focus, but the algorithm often wins. You are functional, but you are paying a heavy 'Switching Cost' tax.";
+                prompt.innerText = "Which specific distraction (Phone, Email, TV) is your biggest weakness right now?";
+            } else {
+                badge.innerText = "DOPAMINE JUNKIE";
+                badge.style.color = "#FF1744"; badge.style.borderColor = "#FF1744";
+                badge.style.boxShadow = "0 0 30px rgba(255, 23, 68, 0.4)";
+                title.innerText = "Your attention span is in danger.";
+                desc.innerText = "Your brain is fragmented. You are likely experiencing 'Continuous Partial Attention'. Deep work is almost impossible for you.";
+                prompt.innerText = "Do you feel 'anxious' when you are away from your phone? Why?";
+            }
+        }
+
+    </script>
+</body>
+</html>
